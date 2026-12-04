@@ -20,7 +20,7 @@ src/
     layout.tsx           Root HTML shell and site metadata
     page.tsx             Home route composition
   components/
-    sections/            Page sections, including the market ticker
+    sections/            Homepage content sections
     contact-form.tsx     Client component for form preview state
     site-header.tsx      Client component for mobile navigation
     site-footer.tsx      Site footer
@@ -45,13 +45,6 @@ Open http://localhost:3000.
 
 ## Current prototype limits
 
-- The market ticker embeds TradingView's free widget for NIFTY 50, SENSEX, and
-  Bank Nifty. It needs no API key or server endpoint and retains TradingView's
-  attribution. NSE and BSE data is delayed by 15 minutes on the free feed; this
-  is not an exact five-minute-delay or real-time feed.
-- The widget loads from TradingView, so it needs an internet connection and may
-  be affected by browser content blockers. Real-time data for a public website
-  requires an exchange-authorized data arrangement.
 - The enquiry form only displays a local confirmation. It does not send or
   store submissions.
 - Course names, prices, durations, contact details, testimonials, and institute
