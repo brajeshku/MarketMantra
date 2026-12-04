@@ -1,10 +1,10 @@
 import type { NextConfig } from "next";
 
-const basePath = "/MarketMantra";
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
 const nextConfig: NextConfig = {
   output: "export",
-  basePath,
+  ...(basePath ? { basePath } : {}),
   images: {
     unoptimized: true,
   },

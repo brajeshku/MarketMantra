@@ -1,6 +1,6 @@
-const basePath = "/MarketMantra";
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
-/** Prefix a public/ asset URL with the app's deployment path. */
+/** Prefix a public/ asset URL when deploying below a domain root. */
 export function publicAsset(path: string): string {
   const normalizedPath = path.startsWith("/") ? path : `/${path}`;
   return `${basePath}${normalizedPath}`;

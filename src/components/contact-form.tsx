@@ -1,15 +1,27 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
-import { ArrowRight, Check } from "@/components/icons";
+import type { FormEvent } from "react";
+import { ArrowRight } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 
 export function ContactForm() {
-  const [submitted, setSubmitted] = useState(false);
-
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    setSubmitted(true);
+
+    const formData = new FormData(event.currentTarget);
+    const value = (name: string) => String(formData.get(name) ?? "").trim();
+    const message = [
+      "New callback request - Market Mantra",
+      `Full name: ${value("name")}`,
+      `Phone / WhatsApp: ${value("phone")}`,
+      `Email address: ${value("email")}`,
+      `City: ${value("city") || "Not provided"}`,
+      `Interested in: ${value("course") || "Not selected"}`,
+    ].join("\n");
+
+    const whatsappUrl = new URL("https://wa.me/919155518117");
+    whatsappUrl.searchParams.set("text", message);
+    window.location.assign(whatsappUrl.toString());
   }
 
   return (
@@ -35,6 +47,16 @@ export function ContactForm() {
           />
         </label>
         <label>
+          Email address
+          <input
+            name="email"
+            type="email"
+            placeholder="you@example.com"
+            autoComplete="email"
+            required
+          />
+        </label>
+        <label>
           City
           <input
             name="city"
@@ -42,13 +64,13 @@ export function ContactForm() {
             autoComplete="address-level2"
           />
         </label>
-        <label>
+        <label className="form-field--wide">
           Interested in
           <select name="course" defaultValue="">
             <option value="" disabled>
               Select a course
             </option>
-            <option>Fundamental &amp; Technical Insights</option>
+            <option>Fundamental &amp; Technical Insights to Build Portfolio</option>
             <option>Complete Guide to Stock Market</option>
             <option>Advanced Equity, Commodity &amp; Forex</option>
             <option>All three courses</option>
@@ -59,14 +81,8 @@ export function ContactForm() {
         Request a call back <ArrowRight size={16} />
       </Button>
       <p className="form-note">
-        Demo form only — your details are not sent or stored.
+        Opens WhatsApp with your details filled in. Review and send the message there.
       </p>
-      {submitted ? (
-        <p className="form-success" role="status">
-          <Check size={16} /> Form preview submitted. Connect a backend to
-          receive enquiries.
-        </p>
-      ) : null}
     </form>
   );
 }

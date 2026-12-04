@@ -55,19 +55,16 @@ export function SiteHeader() {
         </nav>
 
         <div className="header-actions">
-          <a
-            className="header-phone"
-            href={contactDetails.primaryPhoneHref}
-            aria-label={"Call Market Mantra at " + contactDetails.primaryPhone}
-          >
+          <div className="header-phone" role="group" aria-label="Contact Market Mantra by phone">
             <span className="header-phone__icon">
               <Phone size={16} />
             </span>
-            <span>
-              <b>{contactDetails.primaryPhone}</b>
-              <b>{contactDetails.secondaryPhone}</b>
+            <span className="header-phone__numbers">
+              <a href={contactDetails.primaryPhoneHref}>{contactDetails.primaryPhone}</a>
+              <a href={contactDetails.secondaryPhoneHref}>{contactDetails.secondaryPhone}</a>
+              <a href={contactDetails.tertiaryPhoneHref}>{contactDetails.tertiaryPhone}</a>
             </span>
-          </a>
+          </div>
           <Button asChild size="sm" className="header-cta">
             <a href="#enquire">
               Enquire Now <ArrowRight size={15} />

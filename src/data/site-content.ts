@@ -1,49 +1,40 @@
 export const courses = [
   {
     number: "01",
-    title: "Fundamental & Technical Insights",
-    subtitle: "Build a stronger investing foundation",
-    duration: "45 days",
-    price: "₹9,999",
-    theme: "blue",
-    modules: [
-      "Introduction to the stock market",
-      "Trading mechanism & terminology",
-      "Market factors and indices",
-      "Fundamental analysis basics",
-    ],
+    moduleLabel: "Module - I",
+    courseSummary: "Foundation Course",
+    title: "Fundamental & Technical Insights to Build Portfolio",
+    image: "/course-fundamentals.jpg",
   },
   {
     number: "02",
+    moduleLabel: "Module - II",
+    courseSummary: "Advance Course",
     title: "A Complete Guide to Stock Market",
-    subtitle: "From your first chart to a clear process",
-    duration: "60 days",
-    price: "₹14,999",
-    theme: "cyan",
-    modules: [
-      "How markets work",
-      "Factors that move stock prices",
-      "Fundamental analysis & valuation",
-      "Chart reading essentials",
-    ],
+    image: "/course-complete-guide.jpg",
   },
   {
     number: "03",
+    moduleLabel: "Module - III",
+    courseSummary: "BE EXPERT IN DERIVATIVES (F&O)",
     title: "Advanced Equity, Commodity & Forex",
-    subtitle: "Expand your market knowledge",
-    duration: "70 days",
-    price: "₹19,999",
-    theme: "gold",
-    modules: [
-      "Equity and commodity foundations",
-      "Derivatives and risk concepts",
-      "Options terminology",
-      "Portfolio construction principles",
-    ],
+    image: "/course-advanced-markets.jpg",
   },
 ] as const;
 
 export type Course = (typeof courses)[number];
+
+export const nismModules = [
+  "Capital Market Dealers Module",
+  "Derivative Market Dealers Module",
+  "Equity Research Certification Course",
+  "Financial Market Beginners Module",
+  "Fundamental Analysis Module",
+  "Investment Analysis and Portfolio Management",
+  "Mutual Funds Beginners Module",
+  "Option Trading Strategies Module",
+  "Technical Analysis Certification Module",
+] as const;
 
 export const marketIndices = [
   { name: "NIFTY 50", value: "24,415.25", change: "+142.65 (+0.59%)" },
@@ -63,9 +54,12 @@ export const navigationLinks = [
 export const contactDetails = {
   primaryPhone: "+91 91555 18117",
   primaryPhoneHref: "tel:+919155518117",
-  secondaryPhone: "+91 91555 28117",
-  secondaryPhoneHref: "tel:+919155528117",
-  email: "marketmantrawealthorbit@gmail.com",
-  emailHref: "mailto:marketmantrawealthorbit@gmail.com",
+  secondaryPhone: "+91 91555 96117",
+  secondaryPhoneHref: "tel:+919155596117",
+  tertiaryPhone: "0651-4104807",
+  tertiaryPhoneHref: "tel:06514104807",
+  email: "marketmantraworbit@gmail.com",
+  emailHref: "mailto:marketmantraworbit@gmail.com",
   location: "Ranchi, Jharkhand, India",
+  locationHref: "https://www.google.com/maps?q=23.38169288635254,85.42160034179688&z=17&hl=en",
 } as const;

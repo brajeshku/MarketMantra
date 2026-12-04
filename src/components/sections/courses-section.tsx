@@ -1,8 +1,7 @@
-import { ArrowRight, Check, GraduationCap } from "@/components/icons";
+import { ArrowRight } from "@/components/icons";
 import { CourseCard } from "@/components/course-card";
 import { SectionHeading } from "@/components/section-heading";
-import { Button } from "@/components/ui/button";
-import { courses } from "@/data/site-content";
+import { courses, nismModules } from "@/data/site-content";
 
 export function CoursesSection() {
   return (
@@ -13,8 +12,7 @@ export function CoursesSection() {
             eyebrow="OUR COURSES"
             title={
               <>
-                Structured learning for{" "}
-                <span>real market experience</span>
+                Structured learning for <span>real market experience</span>
               </>
             }
           >
@@ -26,48 +24,49 @@ export function CoursesSection() {
           </a>
         </div>
 
-        <div className="course-grid">
-          {courses.map((course) => (
-            <CourseCard key={course.number} course={course} />
-          ))}
-        </div>
+        <div className="course-program-panel">
+          <div className="courses-board">
+            <div className="pro-trader-panel">
+              <h2 className="course-display-title">
+                <span>Pro Trader</span> Module
+              </h2>
+              <div className="pro-module-list">
+                {courses.map((course) => (
+                  <CourseCard key={course.number} course={course} />
+                ))}
+              </div>
+            </div>
 
-        <div className="bundle-bar">
-          <div className="bundle-title">
-            <span className="bundle-cap">
-              <GraduationCap size={25} />
-            </span>
-            <span>
-              <small>ALL THREE COURSES</small>
-              <strong>One complete learning path</strong>
-            </span>
+            <div className="nism-panel">
+              <h2 className="course-display-title">
+                <span>NISM Certification</span> Module
+              </h2>
+              <ol className="nism-list">
+                {nismModules.map((module, index) => (
+                  <li key={module}>
+                    <span>{index + 1}</span>
+                    <b>{module}</b>
+                  </li>
+                ))}
+              </ol>
+            </div>
           </div>
-          <div className="bundle-price">
-            <small>Bundle offer</small>
-            <strong>₹24,999</strong>
-            <del>₹44,997</del>
-          </div>
-          <div className="bundle-perks">
-            <span>
-              <Check size={15} /> Structured progression
+
+          <a
+            className="course-offer"
+            href="#enquire"
+            aria-label="Enquire about the Technical Analysis crash course for 999 rupees"
+          >
+            <span className="course-offer__copy">
+              Crash Course: <b>Technical Analysis Module</b> - Only <strong>₹999/-</strong>
             </span>
-            <span>
-              <Check size={15} /> Mentor support
+            <span className="course-offer__badge">
+              <b>SPECIAL</b>
+              <b>OFFER</b>
             </span>
-            <span>
-              <Check size={15} /> Limited cohort
-            </span>
-          </div>
-          <Button asChild variant="light">
-            <a href="#enquire">
-              Ask about the bundle <ArrowRight size={15} />
-            </a>
-          </Button>
+            <ArrowRight className="course-offer__arrow" size={20} />
+          </a>
         </div>
-        <p className="course-disclaimer">
-          Course availability, fees and curriculum are subject to confirmation
-          by Market Mantra.
-        </p>
       </div>
     </section>
   );

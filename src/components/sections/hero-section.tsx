@@ -15,7 +15,7 @@ export function HeroSection() {
       <div className="hero-media" aria-hidden="true">
         <Image
           className="hero__photo"
-          src={publicAsset("/market-mantra-hero-final.jpg")}
+          src={publicAsset("/market-mantra-hero-clean.png")}
           alt=""
           fill
           priority

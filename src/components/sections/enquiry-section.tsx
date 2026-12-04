@@ -23,6 +23,12 @@ export function EnquirySection() {
             <a href={contactDetails.primaryPhoneHref}>
               <Phone size={17} /> {contactDetails.primaryPhone}
             </a>
+            <a href={contactDetails.secondaryPhoneHref}>
+              <Phone size={17} /> {contactDetails.secondaryPhone}
+            </a>
+            <a href={contactDetails.tertiaryPhoneHref}>
+              <Phone size={17} /> {contactDetails.tertiaryPhone}
+            </a>
             <a href={contactDetails.emailHref}>
               <Mail size={17} /> Send us an email
             </a>
